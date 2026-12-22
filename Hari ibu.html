@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SUPRISE PAKEET buat umi</title>
+<style>
+  body{font-family: "Comic Sans MS","Segoe Print"; background:#ffd2d9; color:#4a2030; text-align: center; max-width:380px; margin:auto; padding:20px;}
+  button{font: inherit; padding: 10px 18px; margin: 6px; border: 2px solid #4a2030; border-radius: 30px; background: #fff; box-shadow: 3px 3px 0 #4a2030; cursor: pointe;}
+  .layar{ display: none; animation: muncul .6s;}
+  .layar.aktif{ display: block; }
+  @keyframes muncul{from{opacity: 0; transform: translateY(30px); }}
+  .kardus{ font-size: 120px; display: inline-block; animation: goyang .5s infinite alternate;}
+  @keyframes goyang{from{transform: rotate(-8deg);} to {transform: rotate(8deg);}}
+  .kertas{ background: #fff; border-radius: 12px; padding: 18px; line-height: 1.7; box-shadow: 0 6px 16px #0002;}
+  .kertas img{width:100%; border-radius:80px;}
+  .kupon { display: block; width: 100%; border-style: dashed; }
+  .hati { position: fixed; bottom: -40px; font-size: 26px; animation: naik 3s linear forwards; pointer-events: none; }
+  @keyframes naik { to { transform: translateY(-110vh) rotate(40deg); } }
+  body { min-height: 100vh; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; }
+</style>
+</head>
+<body>
+
+<div class="layar aktif" id="datang">
+   <h2>PAKEET!! 🚨</h2>
+   <div class="kardus">📦</div>
+   <p>Atas nama <b> Umi Tersayang</b><br>COD: bayar pakai satu pelukan ceilah</p>
+   <button onclick="buka('menu'); hujan()">terima PAKETNYAA</button>
+   </div>
+
+   <div class="layar" id="menu">
+   <h2>Isi paketnya 📨</h2>
+   <button onclick="buka('surat')">✉️ surat</button>
+   <button onclick="buka('foto')">📷 foto</button>
+   <button onclick="buka('voucher')"> 🎟️ voucher</button>
+  </div>
+
+  <div class="layar" id="surat">
+   <div class="kertas" id="isiSurat"></div>
+   <button onclick="buka('menu')">⬅️ balik</button>
+  </div>
+
+  <div class="layar" id="foto">
+   <div class="kertas">
+   <img id="gambar" alt="taruh foto bernama foto1.jpg di folder yang sama">
+   <p>klik foto buat ganti</p>
+   <input type="file" accept="image/*" multiple onchange="pilihFoto(this.files)">
+  </div>
+   <button onclick="buka('menu')">⬅️ balik</button>
+  </div>
+
+ <div class="layar" id="voucher">
+   <p>klik buat dipakai</p>
+   <div id="kupon"></div>
+   <button onclick="buka('menu')">⬅️ balik</button>
+</div>
+
+<script>
+
+function pilihFoto(files) {
+  if (files.length == 0) return;
+  foto.length = 0;
+  for (const f of files) foto.push(URL.createObjectURL(f));
+  ke = 0;
+  gambar.src = foto[0];
+}
+const surat = "Umi, selamat hari ibu eh hari umi hehe. Makasih udah jadi rumah paling nyaman. Maaf atas segala salah yang aku buat.Umi, kata kata ku keren kan semoga umi bahagia selalu dan keluarga kita makin rich. Aku sayang Umi."
+const voucher= ["dipijitin caca 15 menit terms and condition apply","kamar bersih terms and condition also apply","dibuatin coding apa aja no term and condition for this" ];
+const foto= ["foto1.jpg","foto2.jpg","foto3.jpg"];
+
+function buka(id) {
+  document.querySelectorAll(".layar").forEach(function(l) { l.classList.remove("aktif");});
+  document.getElementById(id).classList.add("aktif");
+  }
+
+function hujan() {
+  for (let i = 0; i < 30; i++) {
+    const h = document.createElement("div");
+    h.className = "hati";
+    h.innerText = ["💘", "🥶", "🪄"][i % 3];
+    h.style.left = Math.random() * 90 + "vw";
+    h.style.animationDelay = Math.random() * 1.5 + "s";
+    document.body.appendChild(h);
+    setTimeout(function () { h.remove(); }, 5000);
+  }
+}
+    document.getElementById("isiSurat").innerText = surat;
+
+    let ke = 0;
+    const gambar = document.getElementById("gambar");
+    gambar.src = foto[0];
+    gambar.onclick = function () {
+      ke = (ke + 1) % foto.length;
+      gambar.src = foto[ke];
+    };
+
+    voucher.forEach(function(v) {
+      const tombol = document.createElement("button");
+      tombol.className = "kupon";
+      tombol.innerText = "🎟️" + v;
+      tombol.onclick = function () {
+         tombol.innerText = "✅" + v + "(siap laksanakan! hep hep yakin! hep hep ajeg!)";
+         tombol.disabled= true;
+         hujan();
+      };
+      document.getElementById("kupon").appendChild(tombol);
+     });
+  </script>
+  </body>
+  </html>
+      
+      
+      
+
+  
+   
